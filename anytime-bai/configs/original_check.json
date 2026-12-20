@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "base_seed": 70000,
+  "replicates": 384,
+  "N": 32768,
+  "checkpoints": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "distributions": [
+    "beta_1_2",
+    "beta_1_3",
+    "beta_1_5",
+    "uniform",
+    "mixture"
+  ],
+  "methods": [
+    "ours"
+  ],
+  "readouts": [
+    "native",
+    "controlled",
+    "shared_eb"
+  ],
+  "epsilon": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "threads": 0,
+  "ours": {
+    "reserve": 1,
+    "gamma": 0.6666666666666666,
+    "eta": 1.125,
+    "cap_divisor": 3,
+    "smoothing": 0.5
+  },
+  "prose": {
+    "beta": 10,
+    "gamma": 0
+  },
+  "reward": "bernoulli",
+  "paired": true
+}
