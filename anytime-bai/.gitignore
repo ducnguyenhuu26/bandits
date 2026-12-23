@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 data/nyccc/
 data/nyccc_raw/
+figures/*.pdf
+figures/*.png
