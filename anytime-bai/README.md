@@ -99,8 +99,9 @@ CSV header aliases may need adjustment against the real downloadable files.
 - PROSE uses an augmented rank treap for LCB ordering and UCB range maxima
   rather than maintaining duplicate sorted vectors. Group priority follows the
   upstream differential-set order. BSH preserves replacement draws, median ties
-  and shared empirical statistics. BSH and PROSE are unverified ports until
-  pinned Julia Bernoulli-tape parity is established.
+  and shared empirical statistics. BSH matches a Python transliteration of
+  bsh.jl on Bernoulli tapes (docs/BSH_PARITY.md); PROSE is still unverified.
+  Neither has been run against Julia itself.
 - `empirical_readout` changes only readout; `known_moments`, `fixed_beta13`,
   `no_reserve`, `local_triple`, `naive_survival` and two theory modes are
   distinct implementations. See docs/EXPERIMENTS.md for scope.

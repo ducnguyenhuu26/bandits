@@ -28,19 +28,22 @@ def load_contest(path):
         caption_field = get("caption")
         funny = get("funnyvotes", "funny")
         somewhat = get("somewhatfunnyvotes", "somewhatfunny")
-        unfunny = get("unfunnyvotes", "unfunny")
+        unfunny = get("unfunnyvotes", "unfunny", "notfunny")
         seen = set()
         captions = set()
         means = []
-        zeros = 0
+        zeros = 0  # captions without a rating or without text
         for row in reader:
             arm = row[identifier]
             caption = row[caption_field].strip()
             if arm in seen:
                 raise ValueError(f"Duplicate arm ID: {arm}")
             seen.add(arm)
-            if not caption or caption in captions:
-                raise ValueError(f"Missing or duplicate caption: {arm}")
+            if not caption:
+                zeros += 1
+                continue
+            if caption in captions:
+                raise ValueError(f"Duplicate caption: {arm}")
             captions.add(caption)
             f, s, u = (int(row[field]) for field in (funny, somewhat, unfunny))
             if min(f, s, u) < 0:
